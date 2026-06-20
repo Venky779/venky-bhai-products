@@ -1,0 +1,141 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #050505;
+  font-family: "Poppins", sans-serif;
+  color: white;
+}
+
+.container {
+  width: 95%;
+  margin: auto;
+  padding: 40px 0;
+}
+
+.heading {
+  text-align: center;
+  font-size: 3rem;
+  margin-bottom: 50px;
+  color: #ffd700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-shadow: 0 0 20px rgba(255, 215, 0, 0.7);
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 35px;
+}
+
+.card {
+  background: linear-gradient(
+    145deg,
+    rgba(20, 20, 20, 0.95),
+    rgba(40, 40, 40, 0.95)
+  );
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  border-radius: 25px;
+  overflow: hidden;
+  padding: 25px;
+  transition: 0.5s ease;
+  backdrop-filter: blur(10px);
+  position: relative;
+}
+
+.card:hover {
+  transform: translateY(-15px) scale(1.03);
+  box-shadow:
+    0 20px 40px rgba(255, 215, 0, 0.25),
+    0 0 25px rgba(255, 215, 0, 0.3);
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 25px;
+  padding: 2px;
+  background: linear-gradient(
+    45deg,
+    #ffd700,
+    #fff,
+    #ffd700
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  pointer-events: none;
+}
+
+.img-box {
+  height: 280px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.img-box img {
+  width: 80%;
+  height: 220px;
+  object-fit: contain;
+  transition: 0.5s;
+}
+
+.card:hover img {
+  transform: scale(1.15) rotate(3deg);
+}
+
+.card h3 {
+  margin-top: 20px;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #ffffff;
+  min-height: 90px;
+}
+
+.price {
+  font-size: 2rem;
+  color: #ffd700;
+  font-weight: 700;
+  margin: 20px 0;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(
+    135deg,
+    #ffd700,
+    #ffef8a
+  );
+  color: #000;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.4s;
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px gold;
+}
+
+@media (max-width: 768px) {
+  .heading {
+    font-size: 2rem;
+  }
+
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+}
